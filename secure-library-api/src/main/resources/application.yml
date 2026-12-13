@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: secure-library-api
+  datasource:
+    url: jdbc:h2:mem:secure;DB_CLOSE_DELAY=-1
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+
+app:
+  jwt:
+    # HS256 needs at least 32 bytes. Override with the JWT_SECRET environment variable. Never commit a real secret.
+    secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
+    ttl-minutes: 15
+  seed:
+    # Demo users alice (USER) and bob (ADMIN) get this password. Change it via SEED_PASSWORD.
+    password: ${SEED_PASSWORD:password}
