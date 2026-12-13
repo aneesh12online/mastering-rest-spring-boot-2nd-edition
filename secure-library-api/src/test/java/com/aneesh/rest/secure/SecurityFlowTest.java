@@ -47,7 +47,8 @@ class SecurityFlowTest {
     void jwtLoginThenBearerAccess() throws Exception {
         String jwt = tokenFor("alice");
         assertThat(mvc.get().uri("/api/me").header(HttpHeaders.AUTHORIZATION, "Bearer " + jwt))
-                .hasStatusOk().bodyJson().extractingPath("$.authorities[0]").isEqualTo("ROLE_USER");
+                .hasStatusOk().bodyJson().extractingPath("$.authorities").asArray()
+                .contains("ROLE_USER");
         assertThat(mvc.get().uri("/api/me")).hasStatus(401);
         assertThat(mvc.get().uri("/api/me").header(HttpHeaders.AUTHORIZATION, "Bearer not.a.jwt")).hasStatus(401);
     }

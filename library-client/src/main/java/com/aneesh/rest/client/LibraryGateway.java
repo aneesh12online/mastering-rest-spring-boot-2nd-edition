@@ -1,6 +1,7 @@
 package com.aneesh.rest.client;
 
 import java.util.Optional;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
 import org.springframework.http.ProblemDetail;
@@ -20,7 +21,7 @@ public class LibraryGateway {
     private final RestClient client;
 
     public LibraryGateway(RestClient.Builder builder,
-                          @org.springframework.beans.factory.annotation.Value("${library.base-url:http://localhost:8080}") String baseUrl) {
+            @Value("${library.base-url:http://localhost:8080}") String baseUrl) {
         this.client = builder.baseUrl(baseUrl).build();
     }
 

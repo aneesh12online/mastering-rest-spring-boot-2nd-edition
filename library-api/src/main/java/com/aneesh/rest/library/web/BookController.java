@@ -10,17 +10,24 @@ import jakarta.validation.constraints.DecimalMin;
 import java.math.BigDecimal;
 import java.net.URI;
 import java.util.List;
+import java.util.Set;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/books")
 @Tag(name = "Books")
 public class BookController {
+
+    /** Only these fields may be used in ?sort=. Anything else is a 400, not a 500. */
+    private static final Set<String> SORTABLE =
+            Set.of("title", "price", "publishedYear", "isbn", "id");
 
     private final BookService service;
     private final IdempotencyStore idempotency;
@@ -37,6 +44,13 @@ public class BookController {
             @RequestParam(required = false) Long authorId,
             @RequestParam(required = false) @DecimalMin("0") BigDecimal maxPrice,
             @PageableDefault(size = 10, sort = "title") Pageable pageable) {
+        pageable.getSort().forEach(order -> {
+            if (!SORTABLE.contains(order.getProperty())) {
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Cannot sort by '" + order.getProperty() + "'. Allowed: " + SORTABLE);
+            }
+        });
         return service.search(title, authorId, maxPrice, pageable).map(BookResponse::from);
     }
 

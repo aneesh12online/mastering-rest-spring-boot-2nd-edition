@@ -89,6 +89,11 @@ class BookApiTest {
     }
 
     @Test
+    void unknownSortFieldIsABadRequest() {
+        assertThat(mvc.get().uri("/api/books?sort=nope")).hasStatus(400);
+    }
+
+    @Test
     void searchFiltersByTitle() {
         assertThat(mvc.get().uri("/api/books?title=compiler")).hasStatusOk()
                 .bodyJson().extractingPath("$.content.length()").isEqualTo(1);

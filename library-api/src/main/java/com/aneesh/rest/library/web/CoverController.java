@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.PathResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.*;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -27,11 +28,11 @@ public class CoverController {
 
     @PutMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Void> upload(@PathVariable Long id, @RequestParam("file") MultipartFile file)
-            throws IOException, org.springframework.web.HttpMediaTypeNotSupportedException {
+            throws IOException, HttpMediaTypeNotSupportedException {
         books.get(id);
         String type = file.getContentType();
         if (type == null || !(type.equals(MediaType.IMAGE_PNG_VALUE) || type.equals(MediaType.IMAGE_JPEG_VALUE))) {
-            throw new org.springframework.web.HttpMediaTypeNotSupportedException(
+            throw new HttpMediaTypeNotSupportedException(
                     "Only PNG and JPEG covers are accepted");
         }
         // The file name is chosen by the server, never taken from the client (path traversal).

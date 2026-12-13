@@ -1,7 +1,7 @@
 # Mastering RESTful Web Services with Spring Boot, 2nd edition: companion code
 
 Code for the book *Mastering RESTful Web Services with Spring Boot, Second Edition* by Aneesh Kumar.
-Built on **Spring Boot 4.2.0** (Spring Framework 7). All modules compile and pass their tests (30 tests) with Maven on **Java 21**; Java 25 LTS is also a supported choice for Boot 4.
+Built on **Spring Boot 4.2.0** (Spring Framework 7). All modules compile and pass their tests (34 tests) with Maven on **Java 21**; Java 25 LTS is also a supported choice for Boot 4.
 
 ## Prerequisites
 - JDK 21 or newer (check with `java -version`)

@@ -33,7 +33,9 @@ public class TokenController {
     public TokenResponse token(Authentication authentication) {
         Instant now = Instant.now();
         List<String> roles = authentication.getAuthorities().stream()
-                .map(GrantedAuthority::getAuthority).toList();
+                .map(GrantedAuthority::getAuthority)
+                .filter(a -> a.startsWith("ROLE_"))   // Security 7 also adds FACTOR_* authorities; keep only roles
+                .toList();
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .issuer("secure-library-api")
                 .issuedAt(now)
